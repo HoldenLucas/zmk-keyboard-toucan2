@@ -21,6 +21,9 @@ manifest:
     - name: zmk-tri-state
       remote: urob
       revision: v0.3 # Must match ZMK release.
+    - name: zmk-auto-layer
+      remote: urob
+      revision: v0.3 # Must match ZMK release. Provides num_word.
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: v0.3

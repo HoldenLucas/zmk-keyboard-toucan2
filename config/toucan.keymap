@@ -64,6 +64,16 @@ SIMPLE_MORPH(qexcl, SFT, &kp QMARK, &kp EXCL)
 SIMPLE_MORPH(lpar_lt, SFT, &kp LPAR, &kp LT)
 SIMPLE_MORPH(rpar_gt, SFT, &kp RPAR, &kp GT)
 
+/* Window & desktop keys (urob). macOS gestures: ctrl+arrow switches desktop,
+ * hold shift on the volume key for fine steps, cmd+ctrl+shift+Q/A pins the
+ * window/application across desktops. */
+#define DSK_PREV  &hmr LCTRL LG(LC(LEFT))  // Previous desktop.
+#define DSK_NEXT  &hmr LALT LG(LC(RIGHT))  // Next     desktop.
+#define PIN_WIN   &kp LG(LC(LS(Q)))        // Pin window across desktops.
+#define PIN_APP   &kp LG(LC(LS(A)))        // Pin application across desktops.
+#define DSK_MGR   &kp LA(GRAVE)            // Desktop manager.
+#define VOL_DOWN  &hmr RSHFT C_VOL_DN      // Shift for fine steps.
+
 /* Smart-num (urob): tap = num-word (stays up while typing digits, then off),
  * double-tap = sticky num layer, hold = plain num layer. */
 #define SMART_NUM &smart_num NUM 0
@@ -338,10 +348,10 @@ ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
         adj {
             display-name = "ADJ";
             bindings = <
-                &none &trans &kp F7 &kp F8 &kp F9 &kp F12   &kp C_VOL_DN &kp C_MUTE  &kp C_VOL_UP &trans &trans &none
-                &none &trans &kp F4 &kp F5 &kp F6 &kp F11   &trans       &trans      &trans       &trans &trans &none
-                &none &trans &kp F1 &kp F2 &kp F3 &kp F10   &trans       &trans      &trans       &trans &trans &none
-                                   &kp LGUI &trans &trans   &trans &trans &kp RALT
+                &none &trans &kp F7 &kp F8 &kp F9 &kp F12   &trans   &kp C_PREV &kp C_VOL_UP &kp C_NEXT &trans &none
+                &none &trans &kp F4 &kp F5 &kp F6 &kp F11   &trans   DSK_PREV   VOL_DOWN     DSK_NEXT   &trans &none
+                &none &trans &kp F1 &kp F2 &kp F3 &kp F10   PIN_APP  PIN_WIN    DSK_MGR      &trans     &trans &none
+                                   &kp LGUI &trans &trans   &kp C_MUTE &kp C_PP &kp RALT
             >;
         };
 

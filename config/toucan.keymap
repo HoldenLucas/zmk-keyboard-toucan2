@@ -167,6 +167,120 @@ ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
             layers = <0 1>;
             require-prior-idle-ms = <150>;
         };
+        /* Symbols (urob): vertical combos, adjacent rows in the same column.
+         * Slow timeout/idle so typing never fires them by accident. */
+        combo_at {
+            timeout-ms = <30>;
+            key-positions = <2 14>; // W + R
+            bindings = <&kp AT>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_hash {
+            timeout-ms = <30>;
+            key-positions = <3 15>; // F + S
+            bindings = <&kp HASH>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_dllr {
+            timeout-ms = <30>;
+            key-positions = <4 16>; // P + T
+            bindings = <&kp DLLR>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_prcnt {
+            timeout-ms = <30>;
+            key-positions = <5 17>; // B + G
+            bindings = <&kp PRCNT>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_grave {
+            timeout-ms = <30>;
+            key-positions = <14 26>; // R + X
+            bindings = <&kp GRAVE>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_bslh {
+            timeout-ms = <30>;
+            key-positions = <15 27>; // S + C
+            bindings = <&kp BSLH>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_equal {
+            timeout-ms = <30>;
+            key-positions = <16 28>; // T + D
+            bindings = <&kp EQUAL>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_tilde {
+            timeout-ms = <30>;
+            key-positions = <17 29>; // G + V
+            bindings = <&kp TILDE>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_caret {
+            timeout-ms = <30>;
+            key-positions = <6 18>; // J + M
+            bindings = <&kp CARET>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_plus {
+            timeout-ms = <30>;
+            key-positions = <7 19>; // L + N
+            bindings = <&kp PLUS>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_star {
+            timeout-ms = <30>;
+            key-positions = <8 20>; // U + E
+            bindings = <&kp STAR>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_amps {
+            timeout-ms = <30>;
+            key-positions = <9 21>; // Y + I
+            bindings = <&kp AMPS>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_under {
+            timeout-ms = <30>;
+            key-positions = <18 30>; // M + K
+            bindings = <&kp UNDER>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_minus {
+            timeout-ms = <30>;
+            key-positions = <19 31>; // N + H
+            bindings = <&kp MINUS>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_fslh {
+            timeout-ms = <30>;
+            key-positions = <20 32>; // E + comma
+            bindings = <&kp FSLH>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
+        combo_pipe {
+            timeout-ms = <30>;
+            key-positions = <21 33>; // I + dot
+            bindings = <&kp PIPE>;
+            layers = <0 1>;
+            require-prior-idle-ms = <50>;
+        };
     };
 
     conditional_layers {

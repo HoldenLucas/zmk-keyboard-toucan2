@@ -63,6 +63,12 @@ SIMPLE_MORPH(qexcl, SFT, &kp QMARK, &kp EXCL)
 SIMPLE_MORPH(lpar_lt, SFT, &kp LPAR, &kp LT)
 SIMPLE_MORPH(rpar_gt, SFT, &kp RPAR, &kp GT)
 
+/* Alt+Tab swapper (urob): first tap holds Alt + Tab, next taps Tab.
+ * Shift+Tab (C) and arrows don't end it; anything else (e.g. releasing NAV) does. */
+#define SWAP_KEEP_POSITIONS 27 18 19 20 21 // C, NAV arrows.
+ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
+              ignored-key-positions = <SWAP_KEEP_POSITIONS>;)
+
 / {
     combos {
         compatible = "zmk,combos";
@@ -190,7 +196,7 @@ SIMPLE_MORPH(rpar_gt, SFT, &kp RPAR, &kp GT)
             bindings = <
                 &none       &kp N1          &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &none
                 &none       &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &none
-                &none       &studio_unlock  &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &none
+                &none       &studio_unlock  &trans       &kp LS(TAB)  &swapper     &trans         &trans   &trans   &trans &trans    &trans &none
                                                 &kp LGUI     &trans       &trans      &trans  &trans   &kp RALT
             >;
         };

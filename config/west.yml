@@ -10,6 +10,8 @@ manifest:
       url-base: https://github.com/geeksville
     - name: beekeeb
       url-base: https://github.com/beekeeb
+    - name: mentaldesk
+      url-base: https://github.com/mentaldesk
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -30,5 +32,8 @@ manifest:
     - name: zmk-input-zoom
       remote: beekeeb
       revision: main
+    - name: oskey
+      remote: mentaldesk
+      revision: 503b24377f1279803e3f53255b796bfe91f4b0da # v0.3.0 branch; must match ZMK release.
   self:
     path: config

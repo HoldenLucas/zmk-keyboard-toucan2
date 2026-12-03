@@ -84,9 +84,46 @@ ZMK_TAP_DANCE(num_dance, bindings = <&num_word NUM>, <&sl NUM>;
 
 /* Alt+Tab swapper (urob): first tap holds Alt + Tab, next taps Tab.
  * Shift+Tab (C) and arrows don't end it; anything else (e.g. releasing NAV) does. */
-#define SWAP_KEEP_POSITIONS 27 18 19 20 21 // C, NAV arrows.
+/* Keys that must not end the swapper: C, previous-window (LS+TAB), the arrows. */
+#define SWAP_KEEP_POSITIONS 27 3 8 19 20 21
 ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
               ignored-key-positions = <SWAP_KEEP_POSITIONS>;)
+
+/* Nav cluster (urob). Hold long enough and the hold binding fires on its own,
+ * so the arrows never wait for a chord partner. hold-trigger-key-positions
+ * points at position 0 (dead outer column, no switch), which no finger reaches. */
+#define MT_CORE                                                                \
+    flavor = "tap-preferred";                                                  \
+    tapping-term-ms = <220>;                                                   \
+    quick-tap-ms = <220>;                                                      \
+    hold-trigger-key-positions = <0>;
+
+&mt { MT_CORE };
+
+/* Mask CTRL on the hold so ctrl+arrow chords do not jump to the line ends. */
+#define MASK_MODS(NAME, MODS, BINDING)                                         \
+    ZMK_MOD_MORPH(NAME, bindings = <BINDING>, <BINDING>; mods = <MODS>;)
+
+MASK_MODS(masked_home, (MOD_LCTL), &kp HOME)
+MASK_MODS(masked_end, (MOD_LCTL), &kp END)
+
+ZMK_HOLD_TAP(mt_home, bindings = <&masked_home>, <&kp>; MT_CORE)
+ZMK_HOLD_TAP(mt_end, bindings = <&masked_end>, <&kp>; MT_CORE)
+
+#define NAV_LEFT  &mt_home 0    LEFT   // Tap: left  | Long-tap: start of line.
+#define NAV_RIGHT &mt_end 0     RIGHT  // Tap: right | Long-tap: end   of line.
+#define NAV_UP    &mt LC(HOME)  UP     // Tap: up    | Long-tap: start of doc.
+#define NAV_DOWN  &mt LC(END)   DOWN   // Tap: down  | Long-tap: end   of doc.
+#define NAV_BSPC  &mt LC(BSPC)  BSPC   // Tap: bspc  | Long-tap: delete word bwd.
+#define NAV_DEL   &mt LC(DEL)   DEL    // Tap: del   | Long-tap: delete word fwd.
+
+/* Space (urob): tap = space, hold = NAV, Shift+tap = dot, space, sticky shift.
+ * The last action sends three keys, so a macro does the work. */
+ZMK_HOLD_TAP(lt_spc, bindings = <&mo>, <&spc_morph>; flavor = "balanced";
+             tapping-term-ms = <200>; quick-tap-ms = <QUICK_TAP_MS>;)
+SIMPLE_MORPH(spc_morph, SFT, &kp SPACE, &dot_spc)
+ZMK_MACRO(dot_spc, bindings = <&kp DOT &kp SPACE &sk LSHFT>; wait-ms = <0>;
+          tap-ms = <5>;)
 
 / {
     combos {
@@ -320,18 +357,18 @@ ZMK_TRI_STATE(swapper, bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
                 &none &kp Q &kp W &kp F &kp P &kp B   &kp J &kp L &kp U &kp Y &kp SQT &none
                 &none &hml LGUI A &hml LALT R &hml LCTRL S &hml LSHFT T &kp G   &kp M &hmr RSHFT N &hmr LCTRL E &hmr LALT I &hmr LGUI O &none
                 &none &kp Z &kp X &kp C &kp D &kp V   &kp K &kp H &comma_morph &dot_morph &qexcl &none
-                                   &kp LGUI &kp RET &lt NAV SPACE   SMART_NUM &kp BSPC &kp RALT
+                                   &kp LGUI &kp RET &lt_spc NAV 0   SMART_NUM &kp BSPC &kp RALT
             >;
         };
 
         nav {
             display-name = "NAV";
-            /* urob's top row: close window, previous window, window swapper.
-             * Digits moved to the smart-num layer, so this row is free. */
+            /* urob's nav cluster and top row: close window, previous window,
+             * window swapper. Digits live on the smart-num layer. */
             bindings = <
-                &none &kp LA(F4) &trans &kp LS(TAB) &swapper &trans   &trans &trans &trans &trans &trans &none
-                &none &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &none
-                &none &studio_unlock  &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &none
+                &none &kp LA(F4) &trans &kp LS(TAB) &swapper &trans   &kp PG_UP NAV_BSPC  NAV_UP    NAV_DEL   &trans &none
+                &none &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp PG_DN NAV_LEFT  NAV_DOWN  NAV_RIGHT &kp RET &none
+                &none &studio_unlock  &trans       &trans       &trans       &trans         &trans    &trans    &trans    &trans    &trans &none
                                                 &kp LGUI     &trans       &trans      &trans  &trans   &kp RALT
             >;
         };

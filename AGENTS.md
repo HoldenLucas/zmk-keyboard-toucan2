@@ -3,6 +3,13 @@
 ZMK user-config for beekeeb Toucan2. Builds via GitHub Actions; local build
 runs in a container.
 
+## Keymap
+
+Heavily inspired by https://github.com/urob/zmk-config.
+
+The board has no switches in the outermost matrix columns (RC cols 0 and 11), so
+`&none` there is a dead placeholder, not a spare key.
+
 ## Build & flash
 
 CI (`.github/workflows/build.yml`) builds 3 targets from `build.yaml`:

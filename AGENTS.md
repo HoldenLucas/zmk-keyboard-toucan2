@@ -14,7 +14,7 @@ Workspace cached at `~/.cache/zmk-workspace` (west sources), wrappers in
 `~/.cache/zmk/run`, full log at `~/.cache/zmk/run/build.log`:
 
 ```sh
-./build.sh
+just build      # or ./build.sh; both call build.sh
 ```
 
 `build.sh` (launcher) mounts the repo into the zmk-build-arm container and runs

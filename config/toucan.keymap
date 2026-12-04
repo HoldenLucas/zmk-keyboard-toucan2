@@ -74,6 +74,11 @@ SIMPLE_MORPH(rpar_gt, SFT, &kp RPAR, &kp GT)
 #define DSK_MGR   &kp LA(GRAVE)            // Desktop manager.
 #define VOL_DOWN  &hmr RSHFT C_VOL_DN      // Shift for fine steps.
 
+/* urob's CANCEL: sends the HID Cancel keycode, which does nothing on the host
+ * but ends num-word (smart-num) and caps-word, so they can be dropped without
+ * typing an extra character. */
+#define CANCEL    &kp K_CANCEL
+
 /* Smart-num (urob): tap = num-word (stays up while typing digits, then off),
  * double-tap = sticky num layer, hold = plain num layer. */
 #define SMART_NUM &smart_num NUM 0
@@ -387,7 +392,7 @@ ZMK_ADAPTIVE_KEY(
                 &none &kp LA(F4) &trans &kp LS(TAB) &swapper &trans   &kp PG_UP NAV_BSPC  NAV_UP    NAV_DEL   &trans &none
                 &none &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp PG_DN NAV_LEFT  NAV_DOWN  NAV_RIGHT &kp RET &none
                 &none &studio_unlock  &trans       &trans       &trans       &trans         &trans    &trans    &trans    &trans    &trans &none
-                                                &kp LGUI     &trans       &trans      &trans  &trans   &kp RALT
+                                                &kp LGUI     &trans       &trans      &trans  CANCEL   &kp RALT
             >;
         };
 

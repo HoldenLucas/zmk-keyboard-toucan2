@@ -7,9 +7,18 @@ default: build
 build:
     #!/usr/bin/env bash
     set -euo pipefail
-    # Podman leaves a shm lock behind when WSL reboots, then fails with
-    # "numerical result out of range". Drop it unless a build is running.
-    pgrep -x podman >/dev/null || rm -f /dev/shm/libpod_rootless_lock_*
+    # Podman leaves runtime state behind across WSL reboots and then refuses to
+    # start: a shm lock ("numerical result out of range") and boot-ID-scoped
+    # runtime dirs ("current system boot ID differs from cached boot ID").
+    # Images live in the storage root, so wiping this costs nothing but a
+    # container start; skip it while a build is running.
+    if ! pgrep -x podman >/dev/null; then
+      rm -f /dev/shm/libpod_rootless_lock_*
+      for runtime in "${XDG_RUNTIME_DIR:-}" "$HOME/.xdg-runtime"; do
+        [ -n "$runtime" ] || continue
+        rm -rf "$runtime/containers" "$runtime/libpod/tmp"
+      done
+    fi
     ./build.sh
 
 # Verify keymap invariants: KEYS_L/KEYS_R halves, no shadowed combos
